@@ -12,3 +12,11 @@ CLAUDE.local.md
 !.vscode/extensions.json
 coverage/
 # --- language overlays append below ---
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/

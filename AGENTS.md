@@ -2,8 +2,8 @@
 
 ## Project
 
-Public, data-only template for recording verification commitments and independently reviewed results. It holds blank custody templates and digest-only commitments; no code.
-Stack: Markdown + JSON records only. No language toolchain; the core mise tasks (actionlint, AGENTS.md lint) are the gates.
+Public template for recording verification commitments and independently reviewed results: blank custody templates, digest-only commitments, and a read-only stdlib Python metadata checker with a JSON-lines REPL (`REPL.md`).
+Stack: Python 3.10+ (stdlib only, no runtime deps), uv, ruff, ty, unittest; Markdown + JSON records.
 
 ## Commands (run from the repo root)
 
@@ -12,6 +12,7 @@ Stack: Markdown + JSON records only. No language toolchain; the core mise tasks 
 - Format / autofix: `mise run fmt`
 - One step only: `mise run lint` · `mise run typecheck` · `mise run test`
 - List every task: `mise tasks` · `make <target>` works too where make is installed
+- Original entry points kept: `make check` (unittest suite), `make preflight` (validate public records), `make repl`
 
 ## Definition of done
 
@@ -25,6 +26,8 @@ Stack: Markdown + JSON records only. No language toolchain; the core mise tasks 
 - `README.md` purpose, separation of duties (worker, custodian, owner reviewer) and use
 - `templates/` blank records: `templates/verification-record.json`, `templates/owner-acceptance.md`, `templates/browser-observation.md`, `templates/workflow-origin.md`
 - `commitments/` published digest-only commitments, one file per revision
+- `tools/evidence.py` read-only metadata checker and REPL; `tools/test_evidence.py` its unittest suite
+- `REPL.md` how to run the checker, preflight and REPL, and what their results prove
 - `docs/` deeper design notes (read on demand, not up front)
 - `mise.toml` pinned tool versions + task graph; `mise-tasks/` task scripts
 - `.github/workflows/ci.yml` runs `mise run setup`, then `fmt`/`lint`/`typecheck`, then `test`; `gates` runs on PRs and a schedule
@@ -38,6 +41,14 @@ Stack: Markdown + JSON records only. No language toolchain; the core mise tasks 
 - Do not change acceptance criteria to obtain a passing result.
 
 ## Stack notes
+
+### Python
+
+- Run Python only through uv: `uv run python ...`, `uv run python -B -m unittest discover -s tools -p "test_*.py"`.
+- Add deps with `uv add pkg` (dev: `uv add --dev pkg`); never edit `uv.lock` by hand.
+- Lint/format: ruff. Types: ty (`uv run ty check`). Config lives in `pyproject.toml`.
+- Tests are stdlib `unittest`, not pytest: `mise run test` runs `unittest discover -s tools` plus the record preflight.
+- The checker is stdlib-only. Do not add runtime dependencies.
 
 <!-- STACK NOTES (apply.sh inserts overlay notes above this line) -->
 
