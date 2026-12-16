@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Python: create .venv and install locked deps"
+set -euo pipefail
+if [ -n "${CI:-}" ]; then uv sync --locked; else uv sync; fi

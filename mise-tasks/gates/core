@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Core: note when no language gates are installed"
+set -euo pipefail
+if compgen -G "mise-tasks/gates/*" | grep -qv '/core$'; then
+  echo "gates: language gates run alongside this task"
+else
+  echo "gates: none defined yet. Add mise-tasks/gates/<lang> (cargo audit, pip-audit, ...)."
+fi

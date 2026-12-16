@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Python: pip-audit on the locked dependencies"
+set -euo pipefail
+tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+uv export --locked --no-emit-project --no-hashes --quiet -o "$tmp"
+pip-audit --requirement "$tmp" --disable-pip --no-deps

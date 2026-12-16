@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Core: nothing to install beyond mise tools"
+set -euo pipefail
+true

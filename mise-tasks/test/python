@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Python: the repo's unittest suite (same as the original make check)"
+set -euo pipefail
+uv run python -B -m unittest discover -s tools -p 'test_*.py' -v

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Keep AGENTS.md short and the paths it names real"
+set -euo pipefail
+max=150
+for f in $(git ls-files 'AGENTS.md' '**/AGENTS.md' 2>/dev/null; [ -f AGENTS.md ] && echo AGENTS.md); do
+  n=$(wc -l < "$f")
+  if [ "$n" -gt "$max" ]; then echo "$f: $n lines (budget $max). Move detail into docs/." >&2; exit 1; fi
+  dir=$(dirname "$f")
+  # Backticked paths ending in / or .ext must exist (lines still marked <FILL are skipped).
+  for p in $(grep -v '<FILL' "$f" | grep -oE '`[A-Za-z0-9_./-]+(/|\.[A-Za-z0-9]+)`' | tr -d '`' | sort -u); do
+    case "$p" in http*|*.example|-*|.env*) continue;; esac
+    git check-ignore -q "$p" 2>/dev/null && continue   # build outputs, data/, etc.
+    [ -e "$dir/$p" ] || [ -e "$p" ] || { echo "$f mentions missing path: $p" >&2; exit 1; }
+  done
+done

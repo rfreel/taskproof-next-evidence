@@ -1,0 +1,22 @@
+# --- universal ---
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*.local.*
+mise.local.toml
+CLAUDE.local.md
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/
+# --- language overlays append below ---
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/

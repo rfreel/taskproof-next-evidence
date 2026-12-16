@@ -17,4 +17,4 @@ A public commit timestamps a commitment to bytes. It does not prove authenticity
 3. Have the independent reviewer use `templates/owner-acceptance.md`. For device checks use `templates/browser-observation.md`; for workflow origin use `templates/workflow-origin.md`.
 4. Never overwrite a prior observation or decision. Make a new record referencing the preceding commitment and exact revision. No automatic acceptance, approval, protected action or release.
 
-No CI workflows, automatic runners, or deployment keys are included. GitHub's repository history is not a substitute for separate administration or independent observation.
+CI here only checks the repository itself (`mise run check`); no automatic evidence runners or deployment keys are included. GitHub's repository history is not a substitute for separate administration or independent observation.

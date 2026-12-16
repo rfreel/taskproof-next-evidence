@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Python: ruff format check + lint"
+set -euo pipefail
+uv run ruff format --check .
+uv run ruff check .
