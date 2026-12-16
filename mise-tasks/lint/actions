@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Lint GitHub Actions workflows"
+set -euo pipefail
+if compgen -G ".github/workflows/*.y*ml" >/dev/null; then actionlint; fi

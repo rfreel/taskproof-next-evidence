@@ -1,0 +1,9 @@
+# Installed by ./scripts/bootstrap.sh (skipped in CI). Same commands as CI, nothing hook-only.
+pre-commit:
+  jobs:
+    - name: lint
+      run: mise run lint
+pre-push:
+  jobs:
+    - name: check
+      run: mise run check

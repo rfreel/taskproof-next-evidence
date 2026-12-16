@@ -1,0 +1,11 @@
+---
+description: Editing CI workflows, mise.toml, mise-tasks/, Makefile or the bootstrap script
+globs: .github/workflows/**, mise.toml, mise-tasks/**, Makefile, scripts/bootstrap.sh
+alwaysApply: false
+---
+
+- CI must run the same commands as local dev: `mise run setup` then `mise run check`.
+  Add new checks as mise tasks (`mise-tasks/<verb>/<name>`), never as raw CI steps.
+- Pin tool versions only in `mise.toml`; never hardcode versions in CI or the devcontainer.
+- Pin third-party GitHub Actions to a full commit SHA with the tag in a comment.
+- After editing a workflow run `mise run lint:actions`.

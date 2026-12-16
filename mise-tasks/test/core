@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Core: placeholder so test resolves before any language is added"
+set -euo pipefail
+true

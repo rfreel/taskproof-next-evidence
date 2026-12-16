@@ -1,0 +1,14 @@
+# --- universal ---
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*.local.*
+mise.local.toml
+CLAUDE.local.md
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/
+# --- language overlays append below ---
