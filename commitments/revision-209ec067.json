@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_kind": "worker_observation_commitment",
+  "status": "local_checks_only",
+  "candidate_manifest_sha256": "209ec067ea568352bb9e721f30a9001702d9b72a391a50058b0945b500404450",
+  "private_dossier_sha256": "4075a0e3ca37e500afa562a649f71e745edd94ab874c91ea5ee01c32f574299a",
+  "distinct_local_replay_failures_tested": 109,
+  "local_replay_passed": 109,
+  "independent_acceptance": false,
+  "actual_browser": "unverified",
+  "physical_phone": "unverified",
+  "trusted_workflow_origin": "unverified",
+  "separately_administered_custody": "unverified",
+  "accepted": false,
+  "releasable": false,
+  "notes": "Opaque digest commitments only. Local replay classification is not independent review of this revision. No private evidence is included."
+}
