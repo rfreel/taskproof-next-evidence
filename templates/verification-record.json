@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_kind": "worker_observation",
+  "status": "unverified",
+  "candidate_manifest_sha256": null,
+  "artifact_sha256": null,
+  "frozen_contract_sha256": null,
+  "frozen_oracle_sha256": null,
+  "prior_record_sha256": null,
+  "scope": {
+    "declared_workflow": null,
+    "verified_origin": null,
+    "origin_evidence_digest": null
+  },
+  "observations": {
+    "distinct_negative_scenarios": null,
+    "positive_controls": null,
+    "failed": null,
+    "test_log_sha256": null,
+    "native_browser": "unverified",
+    "physical_phone": "unverified",
+    "protected_effect_reconciliation": "unverified",
+    "independent_custody": "unverified"
+  },
+  "review": {
+    "reviewer_role": null,
+    "independent": false,
+    "decision": null,
+    "unverified_properties": []
+  },
+  "authority": {
+    "accepted": false,
+    "releasable": false
+  }
+}
